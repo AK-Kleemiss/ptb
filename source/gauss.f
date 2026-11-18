@@ -158,6 +158,15 @@ c     ALLC(4,4,4) =0.2284796537 /1.063832358490576**0.5
          DEX(I)=DEX2(I)
       ENDDO   
 
+c The tables below have no entries for 4d (n=4,l=3), 5d (n=5,l=3)
+c and 6d (n=6,l=3), but 4d/5d core shells are requested from cbas.f90.
+c Zero-initialise so that these shells get zero exponents and zero
+c contraction coefficients, i.e. no core projector contribution,
+c instead of undefined values (NaN with gfortran -O3). This reproduces
+c the behaviour of the released Windows ifx binaries (2026-11-18 probe).
+      ALLC = 0.0D0
+      ALLZ = 0.0D0
+
 C                                     1S
       ALLZ(1,1,1) =2.310303149D01
       ALLZ(2,1,1) =4.235915534D00
